@@ -3,7 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#151D28" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme')
+        const initialTheme = savedTheme === 'light' ? 'light' : 'dark'
+        document.documentElement.dataset.theme = initialTheme
+        document.querySelector('meta[name="theme-color"]').content = initialTheme === 'dark' ? '#151D28' : '#F7F8FA'
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
     <meta name="description" content="Yahia Thierno Maiga works across data journalism, analysis, visualization and web development in Paris." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Yahia Thierno Maiga — Data, stories & technology" />
