@@ -155,7 +155,7 @@ function App() {
   const match = path.match(/^\/projects\/(skillbridge|dpe-insight|ma-voie-pro|snake-game)$/)
   const content = match ? <ProjectDetail slug={match[1]}/> : routes[path] ?? <NotFound/>
   useEffect(()=>{
-    const titleMap: Record<string, string> = {'/':'Data, stories & technology','/about':'About','/projects':'Projects','/experience':'Experience','/skills':'Skills','/freelance':'Freelance','/contact':'Contact'}
+    const titleMap: Record<string, string> = {'/':'Yahia Thierno Maiga','/about':'About','/projects':'Projects','/experience':'Experience','/skills':'Skills','/freelance':'Freelance','/contact':'Contact'}
     const descriptionMap: Record<string, string> = {
       '/':'I turn data into stories, ideas into digital tools, and complex information into clear visual experiences.',
       '/about':'Meet Yahia Thierno Maiga, a Data & AI student at HETIC interested in data, technology and journalism.',
@@ -171,7 +171,7 @@ function App() {
     }
     const projectTitles: Record<string, string> = {'/projects/skillbridge':'SkillBridge','/projects/dpe-insight':'DPE Insight','/projects/ma-voie-pro':'Ma Voie-PRO','/projects/snake-game':'Snake Game'}
     const title = projectTitles[path] || titleMap[path] || 'Page not found'
-    const fullTitle = `${title} — Yahia Thierno Maiga`
+    const fullTitle = path === '/' ? title : `${title} — Yahia Thierno Maiga`
     const description = descriptionMap[path] || 'Portfolio of Yahia Thierno Maiga — data journalism, analysis, visualization and web development.'
     document.title = fullTitle
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
