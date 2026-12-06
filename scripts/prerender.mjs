@@ -5,15 +5,16 @@ const dist = join(process.cwd(), 'dist')
 const routes = [
   ['', 'Data, stories & technology', 'I turn data into stories, ideas into digital tools, and complex information into clear visual experiences.'],
   ['about', 'About', 'Meet Yahia Thierno Maiga, a Data & AI student at HETIC interested in data, technology and journalism.'],
-  ['projects', 'Projects', 'Four selected projects across peer learning, public data analysis, career guidance and creative coding.'],
+  ['projects', 'Projects', 'A portfolio journey from a first coding project through backend development and data exploration to a SaaS product in development.'],
   ['experience', 'Experience', 'Yahia Thierno Maiga is an apprentice in the Data Visualization team at Agence France-Presse in Paris.'],
   ['skills', 'Skills', 'A growing toolkit across data analytics, visualization, journalism, web and backend development, AI and automation.'],
   ['freelance', 'Freelance', 'Collaborate with Yahia Thierno Maiga on data analysis, visualization, web development, backend systems and automation.'],
   ['contact', 'Contact', 'Get in touch with Yahia Thierno Maiga about a project, collaboration or professional opportunity.'],
+  ['projects/persona', 'Persona', 'Persona is a SaaS project in development for creating personalized AI assistants.'],
   ['projects/skillbridge', 'SkillBridge', 'A collaborative peer-to-peer learning platform, with a case study of its verified backend architecture and capabilities.'],
   ['projects/dpe-insight', 'DPE Insight', 'An exploratory analysis workflow for recorded ADEME energy performance certificates in Seine-Saint-Denis.'],
   ['projects/ma-voie-pro', 'Ma Voie-PRO', 'A French career guidance questionnaire project described through its stated Tally, n8n and OpenAI workflow.'],
-  ['projects/snake-game', 'Snake Game', 'A classic Snake game recreation built with Scratch and visual programming.'],
+  ['projects/snake-game', 'Snake Game', 'Snake Game was Yahia Thierno Maiga’s first computing project and the beginning of his journey in programming.'],
 ]
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 for (const [route, page, description] of routes) {

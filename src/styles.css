@@ -7,6 +7,48 @@
 
 .contact-form .form-disabled:disabled{opacity:.58;cursor:not-allowed;transform:none;background:#8493a2;border-color:#8493a2}
 
+/* Projects: a product concept for Persona and a personal beginning for Snake. */
+.visual-persona{display:grid;place-items:center;background:radial-gradient(ellipse at 68% 34%,rgba(45,76,151,.55),transparent 42%),linear-gradient(135deg,#101321,#151a2d 56%,#101a28);color:#eef2ff;border-color:#293044}
+.visual-persona:before{background-image:linear-gradient(rgba(139,119,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(60,186,223,.06) 1px,transparent 1px)}
+.persona-glow{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:#6e55ff;filter:blur(100px);opacity:.2;right:4%;top:0}
+.persona-window{z-index:1;position:relative;width:min(84%,590px);border:1px solid rgba(175,190,255,.24);border-radius:11px;background:rgba(17,21,38,.9);box-shadow:0 25px 80px rgba(0,0,0,.4);overflow:hidden}
+.persona-window-top{height:39px;padding:0 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(175,190,255,.14);font:8px var(--mono);letter-spacing:.1em;color:#aab4d6}
+.persona-window-top i{font-style:normal;color:#80d9ce;font-size:7px}
+.persona-window-body{display:grid;grid-template-columns:.75fr 1.25fr;min-height:205px}
+.persona-sidebar{padding:18px 12px;border-right:1px solid rgba(175,190,255,.12);display:flex;flex-direction:column;gap:14px;font:8px var(--mono);color:#939fbe}
+.persona-sidebar b{color:#e1e6fa;font-weight:500;margin-bottom:4px}
+.persona-sidebar .persona-add{color:#9e8dff}
+.persona-editor{padding:21px 20px;display:flex;flex-direction:column;gap:9px}
+.persona-kicker{font:7px var(--mono);color:#76cfd8;letter-spacing:.09em}
+.persona-editor>b{font:700 clamp(20px,3vw,34px)/1 var(--heading);letter-spacing:-.05em;color:#f1f0ff;margin-bottom:4px}
+.persona-field{padding:8px 10px;border:1px solid rgba(175,190,255,.14);border-radius:5px;font:6px var(--mono);letter-spacing:.07em;color:#8792b0}
+.persona-field strong{display:block;color:#d4daf0;font:8px var(--mono);letter-spacing:0;margin-top:5px;font-weight:400}
+.persona-caption{position:absolute;z-index:1;bottom:13px;right:15px;font:7px var(--mono);letter-spacing:.07em;color:#a7b3d1}
+.project-signature{font:600 16px var(--heading)!important;color:#9e9aff!important;margin:15px 0 0!important}
+.project-status{display:flex;align-items:center;gap:9px;margin-top:21px;font:9px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.project-status .status-dot{width:6px;height:6px}
+.project-status a{margin-left:auto;color:var(--link-color);display:flex;align-items:center;gap:6px}
+.project-journey{grid-column:span 2;display:grid;grid-template-columns:190px 1fr;gap:20px;padding:23px 0 30px;border-bottom:1px solid var(--line);align-items:start}
+.project-journey p{margin:0;max-width:680px;color:var(--muted);font:500 17px/1.65 var(--heading)}
+.projects-list>.project-card:not(.project-card-featured) .visual-snake{height:230px}
+.projects-list>.project-card:not(.project-card-featured) .visual-snake .snake-title b{font-size:52px}
+.visual-snake{background:radial-gradient(ellipse at 70% 40%,#343e32,#202820 65%,#19221e);border-color:#3a463a}
+.visual-snake:before{background-image:linear-gradient(rgba(170,190,135,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(170,190,135,.06) 1px,transparent 1px)}
+.visual-snake .visual-stamp,.visual-snake .visual-foot{color:#aab59a}
+.visual-snake .snake-title span,.visual-snake .snake-title small{color:#bdc99f}
+.visual-snake .snake-title b{color:#e0e9bc;text-shadow:0 0 28px rgba(180,220,110,.18)}
+.snake-story{position:relative}
+.snake-story:before{content:'';position:absolute;left:198px;top:50px;bottom:32px;width:1px;background:linear-gradient(var(--link-color),transparent);opacity:.6}
+.snake-story>.mono-label{color:var(--link-color)}
+.snake-story>p:first-of-type{font:600 20px/1.5 var(--heading);color:var(--navy)}
+.snake-story>p{position:relative;max-width:680px}
+.project-card:focus-visible{outline:2px solid var(--link-color);outline-offset:4px}
+@media(max-width:720px){
+  .persona-window{width:90%}.persona-window-body{min-height:185px}.persona-sidebar{padding:15px 8px;gap:12px;font-size:7px}.persona-editor{padding:17px 12px}.persona-caption{font-size:6px;bottom:7px;right:8px}
+  .project-signature{font-size:15px!important}.project-status{margin-top:17px}.project-journey{grid-column:span 1;grid-template-columns:1fr;gap:11px;padding:4px 0 25px}.project-journey p{font-size:15px}
+  .snake-story:before{left:0;top:0;bottom:22px}.snake-story>.mono-label,.snake-story h2,.snake-story>p{margin-left:17px}.snake-story>p:first-of-type{font-size:18px}
+}
+
 
 .theme-toggle{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}.theme-toggle:hover{border-color:var(--accent-border);color:var(--link-color);transform:translateY(-1px)}.theme-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.theme-toggle:focus-visible,.menu-toggle:focus-visible,.nav-links a:focus-visible,.button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}html,body,.site-header,.hero-aside,.project-card-featured,.collab-section,.skill-list span,.contact-form input,.contact-form textarea,.case-diagram,.snake-note{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
 @media(max-width:720px){.theme-toggle{order:2;margin-left:auto}.menu-toggle{order:3;margin-left:8px}}
