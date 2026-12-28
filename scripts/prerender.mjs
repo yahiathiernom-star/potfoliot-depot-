@@ -10,6 +10,7 @@ const routes = [
   ['skills', 'Skills', 'A growing toolkit across data analytics, visualization, journalism, web and backend development, AI and automation.'],
   ['freelance', 'Freelance', 'Collaborate with Yahia Thierno Maiga on data analysis, visualization, web development, backend systems and automation.'],
   ['contact', 'Contact', 'Get in touch with Yahia Thierno Maiga about a project, collaboration or professional opportunity.'],
+  ['projects/nbclean', 'nbclean', 'A Python package published on PyPI as notebook-autoclean that automatically cleans Jupyter notebooks when they are saved.'],
   ['projects/pfas-india', 'PFAS in India — AFP', 'An interactive map and dataset exploring PFAS contamination in India, built with AFP’s Data Visualization team.'],
   ['projects/persona', 'Persona', 'Persona is a SaaS project in development for creating personalized AI assistants.'],
   ['projects/skillbridge', 'SkillBridge', 'A collaborative peer-to-peer learning platform, with a case study of its verified backend architecture and capabilities.'],
