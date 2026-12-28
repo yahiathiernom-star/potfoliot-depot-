@@ -26,6 +26,8 @@ for (const [route, page, description] of routes) {
     .replace(/<meta name="description" content=".*?"\s*\/>/, `<meta name="description" content="${description}" />`)
     .replace(/<meta property="og:title" content=".*?"\s*\/>/, `<meta property="og:title" content="${title}" />`)
     .replace(/<meta property="og:description" content=".*?"\s*\/>/, `<meta property="og:description" content="${description}" />`)
+    .replace(/<meta property="og:url" content=".*?"\s*\/>/, `<meta property="og:url" content="https://yahia-thierno-maiga.pages.dev/${route ? `${route}/` : ''}" />`)
+    .replace(/<link rel="canonical" href=".*?"\s*\/>/, `<link rel="canonical" href="https://yahia-thierno-maiga.pages.dev/${route ? `${route}/` : ''}" />`)
   const output = join(dist, route, 'index.html')
   await mkdir(dirname(output), { recursive: true })
   await writeFile(output, html)
