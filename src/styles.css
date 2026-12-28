@@ -9,17 +9,6 @@
 
 
 
-/* PFAS in India: an editorial map-inspired visual, not a product screenshot. */
-.visual-pfas{display:grid;place-items:center;background:radial-gradient(ellipse at 72% 30%,rgba(58,110,168,.35),transparent 48%),linear-gradient(135deg,#122234,#1a3348 58%,#102131);border-color:#27445d;color:#e9f2fa}
-.visual-pfas:before{background-image:linear-gradient(rgba(131,180,229,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(131,180,229,.08) 1px,transparent 1px);background-size:28px 28px}
-.pfas-rings{position:absolute;width:280px;height:280px;right:-40px;top:-40px;border:1px solid rgba(131,180,229,.22);border-radius:50%;box-shadow:0 0 0 48px rgba(131,180,229,.045),0 0 0 96px rgba(131,180,229,.03)}
-.pfas-grid{position:absolute;inset:18% 12%;border:1px dashed rgba(131,180,229,.24);border-radius:4px}
-.pfas-content{position:relative;z-index:1;padding:16px 22px;width:min(86%,520px);display:flex;flex-direction:column;gap:9px}
-.pfas-kicker,.pfas-caption{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9cc4e8}
-.pfas-content b{font:800 clamp(28px,4.5vw,52px)/.96 var(--heading);letter-spacing:-.06em;color:#f2f7fc}
-.pfas-sub{font-size:12px;color:#c4d6e8}
-.pfas-caption{position:absolute;left:15px;right:15px;bottom:12px;text-transform:none;letter-spacing:0;color:#9bb6ce;font-size:10px;z-index:1}
-.visual-pfas .visual-stamp,.visual-pfas .visual-foot{display:none}
 /* nbclean: a clean terminal visual showing the published package. */
 .visual-nbclean{display:grid;place-items:center;background:linear-gradient(135deg,#101b24,#162833 60%,#0f1a22);border-color:#27404c;color:#dcebf2}
 .visual-nbclean:before{background-image:linear-gradient(rgba(131,180,229,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(131,180,229,.06) 1px,transparent 1px);background-size:26px 26px}
