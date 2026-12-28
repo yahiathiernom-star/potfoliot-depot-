@@ -26,13 +26,13 @@ pnpm preview
 
 ## Deployment
 
-The site is deployed on Cloudflare Pages at **https://yahia-thierno-maiga.pages.dev/** (production branch: `feat/portfolio-site`).
+The site is deployed on Cloudflare Pages at **https://yahia-thierno-maiga.pages.dev/** (production branch: `main`).
 
 ```bash
 pnpm build
 npx wrangler pages deploy dist \
   --project-name yahia-thierno-maiga \
-  --branch feat/portfolio-site \
+  --branch main \
   --commit-dirty=true \
   --force
 ```
