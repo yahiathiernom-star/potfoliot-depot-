@@ -1,12 +1,12 @@
 # Yahia Thierno Maiga — Portfolio
 
-A responsive, English-language portfolio for work across data journalism, analysis, visualization and web development.
+A responsive, English-language portfolio for work across data analysis, visualization, interactive maps and web development.
 
 ## Stack
 
 - React + TypeScript
 - Vite
-- Custom responsive CSS
+- Custom responsive CSS (dark and light themes)
 
 ## Development
 
@@ -22,18 +22,39 @@ pnpm build
 pnpm preview
 ```
 
-## Pages
-
-The application serves `/`, `/about`, `/projects`, `/experience`, `/skills`, `/freelance`, `/contact`, and the four project case studies under `/projects/`. The production build pre-renders route-specific HTML metadata and route shells. Hosting must serve the matching route directory or provide an `index.html` fallback for nested paths.
+`pnpm build` runs `tsc -b`, `vite build` and `scripts/prerender.mjs`, which generates route-specific HTML metadata and route shells in `dist/`.
 
 ## Deployment
 
-Run `pnpm build` and publish the generated `dist/` directory. The build creates route-specific HTML for all portfolio pages; configure the host to serve matching route directories, with an `index.html` fallback for nested paths. No JAT Worker provider-specific configuration is included yet because its platform and deployment workflow are not documented in the available project folders.
+The site is deployed on Cloudflare Pages at **https://yahia-thierno-maiga.pages.dev/** (production branch: `feat/portfolio-site`).
 
-## Contact form
+```bash
+pnpm build
+npx wrangler pages deploy dist \
+  --project-name yahia-thierno-maiga \
+  --branch feat/portfolio-site \
+  --commit-dirty=true \
+  --force
+```
 
-The contact form is intentionally marked as not configured and does not claim to send messages. The email, LinkedIn and X links work directly. Connect a secure server-side mail provider and configure server-only credentials before enabling form submission. No secret keys belong in the frontend.
+Hosting must serve the matching route directory (e.g. `/projects/pfas-india/index.html`) or provide an `index.html` fallback for nested paths.
 
-## Project evidence
+## Pages
 
-SkillBridge architecture is based on the local backend repository and its architecture documentation. DPE Insight descriptions follow the local repository; its README says the analysis and dashboard are still under construction. No screenshots are represented as product UI.
+The application serves `/`, `/about`, `/projects`, `/experience`, `/skills`, `/freelance`, `/contact`, and the case studies under `/projects/`:
+
+- `/projects/pfas-india` — PFAS in India — AFP (interactive map and dataset)
+- `/projects/nbclean` — nbclean (Python package on PyPI as `notebook-autoclean`)
+- `/projects/dpe-insight` — DPE-Insight (ADEME open data analysis in Seine-Saint-Denis)
+- `/projects/skillbridge` — SkillBridge (collaborative learning platform, backend architecture)
+- `/projects/persona` — Persona (AI assistant platform, in development)
+- `/projects/ma-voie-pro` — Ma Voie-PRO (Tally, n8n and OpenAI workflow)
+- `/projects/snake-game` — Snake Game (first computing project)
+
+## Contact
+
+The contact page provides direct links only: email (`mailto:`), LinkedIn, GitHub and X. There is no server-side form or frontend secret.
+
+## Visual identity
+
+`public/images/eye-signature.avif` and `public/og-image.jpg` are derived from the eye artwork supplied for the portfolio and GitHub identity. `public/favicon.svg` remains as a fallback icon.
