@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 
 const dist = join(process.cwd(), 'dist')
 const routes = [
-  ['', 'Yahia Thierno Maiga — Data & AI student at Hetic, web developer at AFP', 'Yahia Thierno Maiga is a Data & AI student at Hetic and web developer apprentice at AFP, building data tools, interactive maps and web products.'],
+  ['', 'Yahia Thierno Maiga — Data journalism, web development & visual storytelling', 'Yahia Thierno Maiga is a Data & AI student at Hetic and web developer apprentice at AFP, building data tools, interactive maps and web products.'],
   ['about', 'About', 'Yahia Thierno Maiga is a Data & AI student at Hetic and a web developer apprentice in AFP’s Data Visualization team in Paris.'],
   ['projects', 'Projects', 'Selected work by Yahia Thierno Maiga: interactive data journalism at AFP, open-source Python tooling, public data analysis and web products.'],
   ['experience', 'Experience', 'Yahia Thierno Maiga is an apprentice in the Data Visualization team at Agence France-Presse in Paris.'],
