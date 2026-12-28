@@ -71,7 +71,7 @@ function Footer() {
     <div className="footer-bottom"><span>© {new Date().getFullYear()} Yahia Thierno Maiga</span><div className="footer-nav"><Link to="/about">About</Link><Link to="/projects">Projects</Link><Link to="/freelance">Freelance</Link><Link to="/contact">Contact</Link></div><div className="social-links"><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={github} target="_blank" rel="noreferrer">GitHub</a><a href={xUrl} target="_blank" rel="noreferrer">X / Twitter</a></div></div>
   </footer>
 }
-function Layout({ children }: { children: React.ReactNode }) { return <><Navbar/><main>{children}</main><Footer/></> }
+function Layout({ children }: { children: React.ReactNode }) { return <><a className="skip-link" href="#main-content">Skip to content</a><Navbar/><main id="main-content">{children}</main><Footer/></> }
 function SectionHeading({ index, title, link }: { index: string; title: string; link?: { label: string; href: string } }) {
   return <div className="section-heading"><div className="section-index">{index} <span>—</span></div><h2>{title}</h2>{link && <Link className="text-link" to={link.href}>{link.label}<Arrow/></Link>}</div>
 }
@@ -106,6 +106,7 @@ function DecorativeArtwork({ id, className = '' }: { id: ArtworkId; className?: 
   const sourceRef = useRef<HTMLAnchorElement>(null)
   useEffect(() => {
     if (!open) return
+    document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { setOpen(false); triggerRef.current?.focus(); return }
@@ -118,7 +119,7 @@ function DecorativeArtwork({ id, className = '' }: { id: ArtworkId; className?: 
       }
     }
     document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
   }, [open])
   return <>
     <div className={`decorative-artwork artwork-${id} ${className}`}>
