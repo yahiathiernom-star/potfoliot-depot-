@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yahia-thierno-maiga.pages.dev/sitemap.xml
