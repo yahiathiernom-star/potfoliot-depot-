@@ -48,7 +48,6 @@ The application serves `/`, `/about`, `/projects`, `/experience`, `/skills`, `/f
 - `/projects/dpe-insight` — DPE-Insight (ADEME open data analysis in Seine-Saint-Denis)
 - `/projects/skillbridge` — SkillBridge (collaborative learning platform, backend architecture)
 - `/projects/persona` — Persona (AI assistant platform, in development)
-- `/projects/ma-voie-pro` — Ma Voie-PRO (Tally, n8n and OpenAI workflow)
 - `/projects/snake-game` — Snake Game (first computing project)
 
 ## Contact

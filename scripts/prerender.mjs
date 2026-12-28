@@ -15,7 +15,6 @@ const routes = [
   ['projects/persona', 'Persona', 'Persona is a SaaS project in development for creating personalized AI assistants.'],
   ['projects/skillbridge', 'SkillBridge', 'A collaborative peer-to-peer learning platform, with a case study of its verified backend architecture and capabilities.'],
   ['projects/dpe-insight', 'DPE-Insight', 'An exploratory analysis of 419,164 recorded ADEME energy performance certificates across 39 municipalities in Seine-Saint-Denis.'],
-  ['projects/ma-voie-pro', 'Ma Voie-PRO', 'A French career guidance questionnaire project described through its stated Tally, n8n and OpenAI workflow.'],
   ['projects/snake-game', 'Snake Game', 'Snake Game was Yahia Thierno Maiga’s first computing project and the beginning of his journey in programming.'],
 ]
 const template = await readFile(join(dist, 'index.html'), 'utf8')

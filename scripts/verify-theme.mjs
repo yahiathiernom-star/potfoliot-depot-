@@ -33,23 +33,24 @@ document.documentElement.dataset = {}
 assert.equal(readThemePreference(), 'dark')
 
 const routes = {
-  '': 'Data, stories & technology',
+  '': 'Yahia Thierno Maiga — Data journalism, web development & visual storytelling',
   'about': 'About',
   'projects': 'Projects',
   'experience': 'Experience',
   'skills': 'Skills',
   'freelance': 'Freelance',
   'contact': 'Contact',
+  'projects/pfas-india': 'PFAS in India — AFP',
+  'projects/nbclean': 'nbclean',
   'projects/persona': 'Persona',
   'projects/skillbridge': 'SkillBridge',
-  'projects/dpe-insight': 'DPE Insight',
-  'projects/ma-voie-pro': 'Ma Voie-PRO',
+  'projects/dpe-insight': 'DPE-Insight',
   'projects/snake-game': 'Snake Game',
 }
 for (const [route, title] of Object.entries(routes)) {
   const htmlPath = resolve('dist', route, 'index.html')
   const html = await readFile(htmlPath, 'utf8')
-  assert.ok(html.includes(`<title>${title} — Yahia Thierno Maiga</title>`), `missing page title: ${route || '/'}`)
+  assert.ok(html.includes(`<title>${route === '' ? title : `${title} — Yahia Thierno Maiga`}</title>`), `missing page title: ${route || '/'}`)
   assert.ok(html.includes("localStorage.getItem('portfolio-theme')"), `missing early theme init: ${route || '/'}`)
   assert.ok(html.includes('theme-color'), `missing theme color metadata: ${route || '/'}`)
 }
@@ -59,4 +60,4 @@ assert.match(app, /theme === 'dark' \? <MoonIcon\/> : <SunIcon\/>/)
 assert.match(app, /aria-pressed=\{theme === 'dark'\}/)
 assert.match(css, /@media\(max-width:720px\)\{\.theme-toggle\{/)
 assert.doesNotMatch(css, /prefers-color-scheme/)
-console.log('Theme preference, toggle wiring, mobile selector and 12 routes verified.')
+console.log('Theme preference, toggle wiring, mobile selector and 13 routes verified.')
