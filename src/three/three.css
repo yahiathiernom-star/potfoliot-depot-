@@ -30,10 +30,10 @@
 .atlas-tabs button{min-height:46px;padding:10px 16px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--text-secondary);font:600 12px var(--mono);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
 .atlas-tabs button:hover,.atlas-tabs button.is-active{color:var(--link-color);border-color:var(--accent-border)}
 .atlas-tabs button:focus-visible{outline:2px solid var(--link-color);outline-offset:3px}
-.atlas-canvas-wrap{min-height:420px}
+.atlas-canvas-wrap{position:relative;min-height:420px}.atlas-loading{display:grid;place-items:center;min-height:420px;border:1px solid var(--line);border-radius:6px;background:var(--dark);color:#9BA8B5}
 .geo-3d{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:22px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:6px;background:var(--dark);color:#E8EDF3}
 .geo-3d-stage{position:relative;aspect-ratio:1.45/1;overflow:hidden;border-radius:4px;background:#111A25}
-.geo-3d-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.9;transition:opacity .5s ease}
+.geo-3d-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.75;filter:brightness(.62) saturate(.75);transition:opacity .4s ease}
 .geo-3d-fallback.is-hidden{opacity:0}
 .geo-3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s ease}
 .geo-3d-canvas.is-ready{opacity:1}
@@ -45,7 +45,7 @@
 .geo-3d-readout b{color:#EEF3F8;margin-right:6px}
 .geo-3d-list{display:grid;gap:6px;max-height:290px;overflow:auto}
 .geo-3d-list button{min-height:46px;text-align:left;padding:8px 10px;border:1px solid #34414e;border-radius:4px;background:#1C2733;color:#EEF3F8;cursor:pointer;transition:border-color .2s,background .2s}
-.geo-3d-list button:hover,.geo-3d-list button:focus-visible{border-color:#83B4E5;background:#222F3C}
+.geo-3d-list button:hover,.geo-3d-list button:focus-visible,.geo-3d-list button.is-selected{border-color:#83B4E5;background:#2A435A}.geo-3d-list-head{font:11px var(--mono);color:#9BA8B5;letter-spacing:.04em}.geo-3d-legend{display:grid;gap:6px}.geo-3d-legend-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}.geo-3d-legend-bar i{height:10px;border-radius:2px}.geo-3d-legend-labels{display:flex;justify-content:space-between;font:10px var(--mono);color:#A8B8C8}
 .geo-3d-list button span{display:block;font-size:12px;font-weight:600}
 .geo-3d-list button small{display:block;font-size:11px;color:#A8C7E7;margin-top:2px}
 .geo-3d-panel .muted-note{color:#A8B8C8}
