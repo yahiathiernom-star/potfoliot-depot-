@@ -36,6 +36,7 @@ const routes = {
   '': 'Yahia Thierno Maiga — Data journalism, web development & visual storytelling',
   'about': 'About',
   'projects': 'Projects',
+  'atlas': '3D Atlas',
   'experience': 'Experience',
   'skills': 'Skills',
   'freelance': 'Freelance',
@@ -60,4 +61,4 @@ assert.match(app, /theme === 'dark' \? <MoonIcon\/> : <SunIcon\/>/)
 assert.match(app, /aria-pressed=\{theme === 'dark'\}/)
 assert.match(css, /@media\(max-width:720px\)\{\.theme-toggle\{/)
 assert.doesNotMatch(css, /prefers-color-scheme/)
-console.log('Theme preference, toggle wiring, mobile selector and 13 routes verified.')
+console.log('Theme preference, toggle wiring, mobile selector and 14 routes verified.')

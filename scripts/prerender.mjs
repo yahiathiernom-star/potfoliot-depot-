@@ -5,6 +5,7 @@ const dist = join(process.cwd(), 'dist')
 const routes = [
   ['', 'Yahia Thierno Maiga — Data journalism, web development & visual storytelling', 'Yahia Thierno Maiga is a Data & AI student at Hetic and web developer apprentice at AFP, building data tools, interactive maps and web products.'],
   ['about', 'About', 'Yahia Thierno Maiga is a Data & AI student at Hetic and a web developer apprentice in AFP’s Data Visualization team in Paris.'],
+  ['atlas', '3D Atlas', 'Interactive 3D maps of documented AFP PFAS sampling points in India and the 39 communes of Seine-Saint-Denis.'],
   ['projects', 'Projects', 'Selected work by Yahia Thierno Maiga: interactive data journalism at AFP, open-source Python tooling, public data analysis and web products.'],
   ['experience', 'Experience', 'Yahia Thierno Maiga is an apprentice in the Data Visualization team at Agence France-Presse in Paris.'],
   ['skills', 'Skills', 'A growing toolkit across data analytics, visualization, journalism, web and backend development, AI and automation.'],

@@ -50,6 +50,16 @@ The application serves `/`, `/about`, `/projects`, `/experience`, `/skills`, `/f
 - `/projects/persona` — Persona (AI assistant platform, in development)
 - `/projects/snake-game` — Snake Game (first computing project)
 
+## 3D experiences
+
+- **Particle eye** (`src/three/EyeParticles.tsx`): volumetric point cloud sampled from `public/images/eye-signature.avif` in the hero, with mouse parallax and depth.
+- **3D Atlas** (`/atlas`, `src/three/GeoMap3D.tsx`): interactive Three.js maps of real geographic data:
+  - 560 documented PFAS sampling points reproduced from AFP's published CSV (`https://pfas.afp.com/data.csv`), over simplified state boundaries (Natural Earth / world.geo.json, public domain). Credit: Agence France-Presse, `https://pfas.afp.com`.
+  - 39 communes of Seine-Saint-Denis from `DPE-Insight/data/geo/communes_93.geojson`.
+- **Ambient field** (`src/three/AmbientField.tsx`): discreet scroll-reactive particle grid in the collaboration callout.
+
+All 3D modules are lazy-loaded and mounted only near the viewport (`src/three/Deferred3D.tsx`). Reduced motion, low-power/mobile devices and WebGL failures fall back to static images with the same accessible HTML content.
+
 ## Contact
 
 The contact page provides direct links only: email (`mailto:`), LinkedIn, GitHub and X. There is no server-side form or frontend secret.
