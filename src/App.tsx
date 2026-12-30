@@ -234,7 +234,7 @@ function AtlasPage() {
         <button type="button" role="tab" aria-selected={mode === 'dpe'} className={mode === 'dpe' ? 'is-active' : ''} onClick={() => setMode('dpe')}>DPE-Insight — Seine-Saint-Denis</button>
       </div>
       <Deferred3D className="atlas-canvas-wrap" rootMargin="120px">
-        <Suspense fallback={<img className="geo-3d-fallback" src={mode === 'pfas' ? '/images/projects/pfas-india/pfas-map.avif' : '/images/projects/dpe-insight/dpe-overview.webp'} alt="" />}>
+        <Suspense fallback={<div className="atlas-loading"><span className="mono-label">Loading 3D view…</span></div>}>
           <GeoMap3D mode={mode}/>
         </Suspense>
       </Deferred3D>
