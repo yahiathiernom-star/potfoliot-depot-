@@ -192,6 +192,7 @@ export default function EyeParticles({ className = '' }: { className?: string })
           group.rotation.x = -mouse.y * 0.18 + Math.cos(elapsed * 0.25) * 0.03
 
           // Slow, natural blink every 4–7 seconds (~300 ms close, then reopen).
+          if (blinkStart < 0 && elapsed >= nextBlink) window.dispatchEvent(new CustomEvent('eye:blink'))
           if (blinkStart < 0 && elapsed >= nextBlink) {
             blinkStart = elapsed
             blinkDuration = 0.32 + Math.random() * 0.06

@@ -4,6 +4,7 @@ import Deferred3D from './three/Deferred3D'
 const EyeParticles = lazy(() => import('./three/EyeParticles'))
 const GeoMap3D = lazy(() => import('./three/GeoMap3D'))
 const AmbientField = lazy(() => import('./three/AmbientField'))
+const EyeBackdrop = lazy(() => import('./three/EyeBackdrop'))
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { applyThemePreference, readThemePreference, type Theme } from './theme'
 
@@ -75,7 +76,7 @@ function Footer() {
     <div className="footer-bottom"><span>{`© ${new Date().getFullYear()} Yahia Thierno Maiga`}</span><div className="footer-nav"><Link to="/about">About</Link><Link to="/projects">Projects</Link><Link to="/atlas">3D Atlas</Link><Link to="/freelance">Freelance</Link><Link to="/contact">Contact</Link></div><div className="social-links"><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={github} target="_blank" rel="noreferrer">GitHub</a><a href={xUrl} target="_blank" rel="noreferrer">X / Twitter</a></div></div>
   </footer>
 }
-function Layout({ children }: { children: React.ReactNode }) { return <><a className="skip-link" href="#main-content">Skip to content</a><div className="site-eye-backdrop" aria-hidden="true"><img src="/images/eye-signature.avif" alt="" width="512" height="512" loading="eager"/></div><Navbar/><main id="main-content">{children}</main><Footer/></> }
+function Layout({ children }: { children: React.ReactNode }) { return <><a className="skip-link" href="#main-content">Skip to content</a><Deferred3D className="site-eye-backdrop" rootMargin="0px"><Suspense fallback={null}><EyeBackdrop/></Suspense></Deferred3D><Navbar/><main id="main-content">{children}</main><Footer/></> }
 function SectionHeading({ index, title, link }: { index: string; title: string; link?: { label: string; href: string } }) {
   return <div className="section-heading"><div className="section-index">{index} <span>—</span></div><h2>{title}</h2>{link && <Link className="text-link" to={link.href}>{link.label}<Arrow/></Link>}</div>
 }

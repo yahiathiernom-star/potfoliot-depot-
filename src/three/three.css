@@ -1,12 +1,17 @@
 /* Concept 1 — particle eye in the hero */
-/* Site-wide eye signature in the background */
+/* Site-wide living eye signature in the background */
 .site-eye-backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.site-eye-backdrop img{position:absolute;right:-16vw;top:8vh;width:min(86vw,1080px);height:auto;opacity:.11;filter:grayscale(1) contrast(1.12);mask-image:radial-gradient(ellipse at center,#000 18%,transparent 70%);transform:rotate(-5deg)}
-:root[data-theme="light"] .site-eye-backdrop img{opacity:.075}
+.eye-backdrop{position:absolute;right:-22vw;top:42%;transform:translateY(-50%);width:min(82vw,980px);aspect-ratio:1;opacity:.5}
+.eye-backdrop-fallback,.eye-backdrop-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:grayscale(1) blur(1.4px);mask-image:radial-gradient(ellipse at center,#000 8%,transparent 62%)}
+.eye-backdrop-fallback{opacity:.11;transition:opacity .5s ease}
+.eye-backdrop-fallback.is-hidden{opacity:0}
+.eye-backdrop-canvas{opacity:0;transition:opacity .7s ease}
+.eye-backdrop-canvas.is-ready{opacity:1}
+:root[data-theme="light"] .eye-backdrop-fallback{opacity:.075}
 .site-header,main,.site-footer{position:relative;z-index:1}
 .site-header{z-index:20}
-.dark-section,.collab-section{position:relative;overflow:hidden}
-.dark-section:before,.collab-section:before{content:'';position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:min(60vw,620px);aspect-ratio:1;background:url('/images/eye-signature.avif') center/contain no-repeat;opacity:.09;filter:grayscale(1);mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%);pointer-events:none}
+.dark-section{background:color-mix(in srgb,var(--dark) 90%,transparent);overflow:hidden}
+.collab-section{background:color-mix(in srgb,var(--pale) 90%,transparent);overflow:hidden}
 
 .hero-eye-wrap{position:absolute;right:-8%;top:50%;transform:translateY(-50%);width:clamp(340px,38vw,520px);height:clamp(380px,44vw,520px);z-index:0;pointer-events:auto;opacity:.96}
 .eye-3d:before{content:'';position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(131,180,229,.14),transparent 68%);pointer-events:none}
