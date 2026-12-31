@@ -23,10 +23,6 @@ export default function EyeBackdrop() {
       pointer.tx = (event.clientX / window.innerWidth - 0.5) * 2
       pointer.ty = (event.clientY / window.innerHeight - 0.5) * 2
     }
-    let blinkStart = -1
-    let nextBlink = 4.5
-    const onHeroBlink = () => { blinkStart = performance.now() / 1000 }
-    const ease = (t: number) => t * t * (3 - 2 * t)
 
     const image = new Image()
     image.src = AVATAR_URL
@@ -103,21 +99,13 @@ export default function EyeBackdrop() {
           points.rotation.y = -pointer.x * 0.1 + Math.sin(elapsed * 0.18) * 0.04
           points.rotation.x = pointer.y * 0.06
 
-          if (blinkStart < 0 && elapsed >= nextBlink) blinkStart = elapsed
-          let blink = 0
-          if (blinkStart >= 0) {
-            const p = (elapsed - blinkStart) / 0.36
-            if (p >= 1) { blinkStart = -1; nextBlink = elapsed + 4 + Math.random() * 3 }
-            else blink = p < 0.45 ? ease(p / 0.45) : 1 - ease((p - 0.45) / 0.55)
-          }
-
           const attr = geometry.getAttribute('position') as THREE.BufferAttribute
           const breath = 1 + Math.sin(elapsed * 0.4) * 0.015
           for (let i = 0; i < count; i++) {
             const ix = i * 3
             attr.setXYZ(i,
-              positions[ix] * breath * (1 - blink * 0.9) + pointer.x * 0.06,
-              positions[ix + 1] * breath * (1 - blink * 0.94) - pointer.y * 0.05,
+              positions[ix] * breath + pointer.x * 0.06,
+              positions[ix + 1] * breath - pointer.y * 0.05,
               positions[ix + 2] + Math.sin(elapsed * 0.6 + phases[i]) * 0.01)
           }
           attr.needsUpdate = true
@@ -131,11 +119,9 @@ export default function EyeBackdrop() {
     image.onerror = () => setStaticMode(true)
 
     window.addEventListener('pointermove', onPointerMove, { passive: true })
-    window.addEventListener('eye:blink', onHeroBlink)
     return () => {
       active = false
       window.removeEventListener('pointermove', onPointerMove)
-      window.removeEventListener('eye:blink', onHeroBlink)
       stopThemeObserver?.()
       loop?.dispose()
     }
