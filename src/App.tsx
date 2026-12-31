@@ -4,7 +4,7 @@ import Deferred3D from './three/Deferred3D'
 const EyeParticles = lazy(() => import('./three/EyeParticles'))
 const GeoMap3D = lazy(() => import('./three/GeoMap3D'))
 const AmbientField = lazy(() => import('./three/AmbientField'))
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { applyThemePreference, readThemePreference, type Theme } from './theme'
 
 type Project = { slug: string; name: string; category: string; description: string; tags: string[]; number: string; homeHidden?: boolean }
@@ -38,10 +38,10 @@ const decorativeArtworks: Record<ArtworkId, DecorativeArtworkData> = {
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) { return <span aria-hidden="true" className="arrow">{diagonal ? '↗' : '→'}</span> }
 function Eyebrow({ children }: { children: React.ReactNode }) { return <div className="eyebrow"><span className="eyebrow-dot" />{children}</div> }
-function Button({ href, children, secondary = false, external = false }: { href: string; children: React.ReactNode; secondary?: boolean; external?: boolean }) {
+function Button({ href, children, secondary = false, external = false, onClick }: { href: string; children: React.ReactNode; secondary?: boolean; external?: boolean; onClick?: (event: React.MouseEvent) => void }) {
   const className = `button ${secondary ? 'button-secondary' : ''}`
   const content = <>{children}<Arrow diagonal={external || href.startsWith('mailto:')} /></>
-  return external ? <a className={className} href={href} target="_blank" rel="noreferrer">{content}</a> : <Link className={className} to={href}>{content}</Link>
+  return external ? <a className={className} href={href} target="_blank" rel="noreferrer">{content}</a> : <Link className={className} to={href} onClick={onClick}>{content}</Link>
 }
 function MoonIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.4A8.7 8.7 0 0 1 8.6 3.3 8.8 8.8 0 1 0 20.7 15.4Z"/></svg> }
 function SunIcon() { return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg> }
@@ -72,7 +72,7 @@ function Navbar() {
 }
 function Footer() {
   return <footer className="site-footer"><div className="footer-top"><div><Link className="wordmark footer-mark" to="/">YAHIA THIERNO MAIGA<span>.</span></Link><p>Data journalism · Web development · Visual storytelling</p></div><a className="footer-email" href={`mailto:${email}`}>{email}<Arrow diagonal /></a></div>
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} Yahia Thierno Maiga</span><div className="footer-nav"><Link to="/about">About</Link><Link to="/projects">Projects</Link><Link to="/atlas">3D Atlas</Link><Link to="/freelance">Freelance</Link><Link to="/contact">Contact</Link></div><div className="social-links"><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={github} target="_blank" rel="noreferrer">GitHub</a><a href={xUrl} target="_blank" rel="noreferrer">X / Twitter</a></div></div>
+    <div className="footer-bottom"><span>{`© ${new Date().getFullYear()} Yahia Thierno Maiga`}</span><div className="footer-nav"><Link to="/about">About</Link><Link to="/projects">Projects</Link><Link to="/atlas">3D Atlas</Link><Link to="/freelance">Freelance</Link><Link to="/contact">Contact</Link></div><div className="social-links"><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a><a href={github} target="_blank" rel="noreferrer">GitHub</a><a href={xUrl} target="_blank" rel="noreferrer">X / Twitter</a></div></div>
   </footer>
 }
 function Layout({ children }: { children: React.ReactNode }) { return <><a className="skip-link" href="#main-content">Skip to content</a><div className="site-eye-backdrop" aria-hidden="true"><img src="/images/eye-signature.avif" alt="" width="512" height="512" loading="eager"/></div><Navbar/><main id="main-content">{children}</main><Footer/></> }
@@ -94,7 +94,13 @@ function ProjectCard({ project, featured = false, total = projects.length }: { p
 }
 const homeProjects = projects.filter(project => !project.homeHidden).slice(0, 5)
 function Home() {
-  return <Layout><section className="home-hero container"><div className="hero-copy"><Eyebrow>Paris, France <span className="eyebrow-sep">/</span> AFP Data Visualization</Eyebrow><h1>DATA JOURNALISM.<br/>WEB DEVELOPMENT.<br/><em>VISUAL STORYTELLING.</em></h1><p className="hero-lede">I turn data into stories, ideas into digital tools, and complex information into clear visual experiences. Currently building with AFP's Data Visualization team in Paris.</p><div className="hero-actions"><Button href="/projects">Explore my work</Button><Button href="/contact" secondary>Get in touch</Button><Button href="/atlas" secondary>3D Atlas</Button></div></div><Deferred3D className="hero-eye-wrap"><Suspense fallback={null}><EyeParticles className="hero-eye-3d"/></Suspense></Deferred3D></section>
+  const navigate = useNavigate()
+  const toAtlas = (event: React.MouseEvent) => {
+    event.preventDefault()
+    window.dispatchEvent(new CustomEvent('eye:disperse'))
+    window.setTimeout(() => navigate('/atlas'), 380)
+  }
+  return <Layout><section className="home-hero container"><div className="hero-copy"><Eyebrow>Paris, France <span className="eyebrow-sep">/</span> AFP Data Visualization</Eyebrow><h1>DATA JOURNALISM.<br/>WEB DEVELOPMENT.<br/><em>VISUAL STORYTELLING.</em></h1><p className="hero-lede">I turn data into stories, ideas into digital tools, and complex information into clear visual experiences. Currently building with AFP's Data Visualization team in Paris.</p><div className="hero-actions"><Button href="/projects">Explore my work</Button><Button href="/contact" secondary>Get in touch</Button><Button href="/atlas" secondary onClick={toAtlas}>3D Atlas</Button></div></div><Deferred3D className="hero-eye-wrap"><Suspense fallback={null}><EyeParticles className="hero-eye-3d"/></Suspense></Deferred3D></section>
     <section className="about-strip container"><SectionHeading index="01" title="Between data, code and visual storytelling."/><div className="about-strip-body"><p>I build data tools, interactive maps and web products that make complex information clear. Currently building with AFP's Data Visualization team in Paris.</p><Link className="text-link" to="/about">More about me<Arrow/></Link></div></section>
     <section className="experience-preview dark-section"><div className="container experience-inner"><SectionHeading index="02" title="Inside a newsroom."/><div className="experience-line"><div className="experience-year">CURRENT</div><div><h3>Agence France-Presse <span>(AFP)</span></h3><p>Apprentice — Data Visualization Team <i>·</i> Paris, France</p></div><Link className="text-link light-link" to="/experience">Experience<Arrow/></Link></div><p className="experience-caption">Working within a professional journalism environment connected to data visualization.</p></div></section>
     <section className="projects-section container"><SectionHeading index="03" title="Selected work, built with intent." link={{label:'All projects',href:'/projects'}}/><div className="projects-grid">{homeProjects.map((project, i) => <ProjectCard key={project.slug} project={project} featured={i === 0} total={homeProjects.length}/>)}</div></section>
