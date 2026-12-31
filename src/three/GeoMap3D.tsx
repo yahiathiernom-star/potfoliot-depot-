@@ -22,6 +22,7 @@ type PfasData = { source: string; url: string; count: number; points: PfasPoint[
 type GeoData = { type: string; features: GeoFeature[] }
 type QuickItem = { key: string; index: number; label: string; detail: string; payload: Record<string, string>; rate?: number }
 
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
 const BOUNDS: Record<AtlasMode, Bounds> = {
   pfas: { minLon: 68, maxLon: 97.5, minLat: 6, maxLat: 36 },
   dpe: { minLon: 2.20, maxLon: 2.63, minLat: 48.86, maxLat: 49.04 },
@@ -119,6 +120,9 @@ export default function GeoMap3D({ mode }: { mode: AtlasMode }) {
     let lineMaterial: THREE.LineBasicMaterial | null = null
     let fillMaterial: THREE.MeshBasicMaterial | null = null
     let outlineMeshes: THREE.LineLoop[] = []
+    let introPoints: THREE.Points | null = null
+    let introBase: Float32Array | null = null
+    const introStart = performance.now()
 
     const quality = getQuality()
     const [w, h] = PLANE[mode]
@@ -142,6 +146,17 @@ export default function GeoMap3D({ mode }: { mode: AtlasMode }) {
       outlineMeshes.push(outline)
       mapGroup.add(mesh, outline)
       meshes.push(mesh)
+      if (mode === 'dpe') {
+        const pts = shape.getPoints()
+        const cx = pts.reduce((sum, p) => sum + p.x, 0) / Math.max(1, pts.length)
+        const cy = pts.reduce((sum, p) => sum + p.y, 0) / Math.max(1, pts.length)
+        const dot = new THREE.BufferGeometry()
+        dot.setAttribute('position', new THREE.Float32BufferAttribute([cx, cy, 0.12], 3))
+        const dotMat = new THREE.PointsMaterial({ color: isDark() ? 0xdceeff : 0x1e2a3a, size: 0.045, transparent: true, opacity: 0.85, sizeAttenuation: true, depthWrite: false })
+        const centroid = new THREE.Points(dot, dotMat)
+        centroid.userData = { communeIndex: index }
+        mapGroup.add(centroid)
+      }
     })
 
     if (mode === 'pfas' && data.pfas) {
@@ -156,14 +171,16 @@ export default function GeoMap3D({ mode }: { mode: AtlasMode }) {
       pointsGeometry = new THREE.BufferGeometry()
       pointsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
       const pointsMaterial = new THREE.PointsMaterial({
-        color: isDark() ? 0xf0a87c : 0xc82328,
-        size: quality === 'high' ? 0.06 : 0.08,
+        color: isDark() ? 0xdceeff : 0x1e2a3a,
+        size: quality === 'high' ? 0.055 : 0.07,
         sizeAttenuation: true,
         transparent: true,
         opacity: 0.95,
         depthWrite: false,
       })
-      mapGroup.add(new THREE.Points(pointsGeometry, pointsMaterial))
+      introPoints = new THREE.Points(pointsGeometry, pointsMaterial)
+      introBase = positions.slice()
+      mapGroup.add(introPoints)
     }
 
     const pointer = { x: 0, y: 0, tx: 0, ty: 0, down: false, dragX: 0 }
@@ -190,6 +207,28 @@ export default function GeoMap3D({ mode }: { mode: AtlasMode }) {
         mapGroup.rotation.y = pointer.dragX + pointer.x * 0.12
         mapGroup.rotation.x = -pointer.y * 0.08
         mapGroup.position.y = Math.sin(elapsed * 0.45) * 0.02
+        // 600 ms settle from a soft scatter into exact documented coordinates.
+        const intro = Math.min(1, (performance.now() - introStart) / 600)
+        const settle = 1 - easeOut(intro)
+        if (introPoints && introBase) {
+          const attr = introPoints.geometry.getAttribute('position') as THREE.BufferAttribute
+          for (let i = 0; i < attr.count; i++) {
+            const ix = i * 3
+            const phase = i * 0.37
+            attr.setXYZ(i,
+              introBase[ix] + Math.cos(phase) * settle * 0.35,
+              introBase[ix + 1] + Math.sin(phase) * settle * 0.35,
+              introBase[ix + 2] + Math.sin(elapsed * 0.8 + phase) * 0.012)
+          }
+          attr.needsUpdate = true
+        }
+        mapGroup.children.forEach((child) => {
+          if (child instanceof THREE.Points && child !== introPoints) {
+            const attr = child.geometry.getAttribute('position') as THREE.BufferAttribute
+            for (let i = 0; i < attr.count; i++) attr.setZ(i, 0.12 + Math.sin(elapsed * 0.8 + i * 0.4) * 0.012)
+            attr.needsUpdate = true
+          }
+        })
       },
     })
     if (!loop) { setStaticMode(true); return }
@@ -207,7 +246,7 @@ export default function GeoMap3D({ mode }: { mode: AtlasMode }) {
 
     const clearHighlight = () => {
       if (mode === 'pfas' && pointsGeometry) {
-        const base = new THREE.Color(isDark() ? 0xf0a87c : 0xc82328)
+        const base = new THREE.Color(isDark() ? 0xdceeff : 0x1e2a3a)
         const colors = new Float32Array(pointsGeometry.getAttribute('position').count * 3)
         for (let i = 0; i < colors.length; i += 3) { colors[i] = base.r; colors[i + 1] = base.g; colors[i + 2] = base.b }
         pointsGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
@@ -241,8 +280,8 @@ export default function GeoMap3D({ mode }: { mode: AtlasMode }) {
         if (pointsGeometry) {
           const pos = pointsGeometry.getAttribute('position') as THREE.BufferAttribute
           const colors = new Float32Array(pos.count * 3)
-          const base = new THREE.Color(isDark() ? 0xf0a87c : 0xc82328)
-          const active = new THREE.Color(0x80d9ce)
+          const base = new THREE.Color(isDark() ? 0xdceeff : 0x1e2a3a)
+          const active = new THREE.Color(0x83b4e5)
           for (let i = 0; i < pos.count; i++) {
             const c = i === index ? active : base
             colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b
@@ -316,6 +355,8 @@ export default function GeoMap3D({ mode }: { mode: AtlasMode }) {
       loop?.dispose()
       meshes = []
       outlineMeshes = []
+      introPoints = null
+      introBase = null
     }
   }, [data, mode, staticMode])
 
